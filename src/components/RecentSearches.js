@@ -1,26 +1,35 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { colors, radius } from '../theme';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Button, Chip, Text } from 'react-native-paper';
+import { colors, spacing } from '../theme';
 
-export default function RecentSearches({ items, onSelect }) {
+export default function RecentSearches({ items, onSelect, onSeeAll }) {
   if (items.length === 0) return null;
 
   return (
     <View style={styles.wrapper}>
-      <Text style={styles.label}>Buscas recentes</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.list}>
+      <View style={styles.header}>
+        <Text variant="labelLarge" style={styles.label}>
+          Buscas recentes
+        </Text>
+        <Button compact mode="text" onPress={onSeeAll} textColor={colors.primary}>
+          Ver todas
+        </Button>
+      </View>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.list}
+      >
         {items.map((item) => (
-          <Pressable
+          <Chip
             key={item.cep}
+            mode="outlined"
             onPress={() => onSelect(item.cep)}
-            accessibilityRole="button"
-            style={({ pressed }) => [styles.chip, pressed && styles.chipPressed]}
+            style={styles.chip}
+            textStyle={styles.chipText}
           >
-            <Text style={styles.chipTitle}>{item.cep}</Text>
-            <Text style={styles.chipSubtitle}>
-              {item.localidade}
-              {item.uf ? ` - ${item.uf}` : ''}
-            </Text>
-          </Pressable>
+            {item.cep} · {item.localidade}
+          </Chip>
         ))}
       </ScrollView>
     </View>
@@ -29,39 +38,28 @@ export default function RecentSearches({ items, onSelect }) {
 
 const styles = StyleSheet.create({
   wrapper: {
-    gap: 10,
+    gap: spacing.xs,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   label: {
     color: colors.textMuted,
-    fontSize: 13,
-    fontWeight: '600',
     letterSpacing: 0.4,
     textTransform: 'uppercase',
   },
   list: {
-    gap: 10,
-    paddingRight: 8,
+    gap: spacing.sm,
+    paddingRight: spacing.md,
   },
   chip: {
     backgroundColor: colors.surface,
-    borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.md,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    gap: 2,
   },
-  chipPressed: {
-    borderColor: colors.primary,
-  },
-  chipTitle: {
+  chipText: {
     color: colors.text,
-    fontSize: 14,
-    fontWeight: '700',
-    letterSpacing: 0.6,
-  },
-  chipSubtitle: {
-    color: colors.textMuted,
-    fontSize: 12,
+    fontSize: 13,
   },
 });
