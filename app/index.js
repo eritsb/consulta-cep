@@ -159,6 +159,9 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.screen} edges={['bottom']}>
       <Appbar.Header style={styles.appbar} elevated={false}>
         <Appbar.Content title="Consulta CEP" titleStyle={styles.appbarTitle} />
+        <Button mode="text" onPress={() => router.push('/addresses')} textColor={colors.primary}>
+          Endereços
+        </Button>
         <Button mode="text" onPress={() => router.push('/history')} textColor={colors.primary}>
           Histórico
         </Button>
@@ -216,7 +219,29 @@ export default function HomeScreen() {
             </View>
           ) : null}
 
-          {!loading && result ? <CepResult data={result} /> : null}
+          {!loading && result ? (
+            <>
+              <CepResult data={result} />
+              <Button
+                mode="contained-tonal"
+                onPress={() =>
+                  router.push({
+                    pathname: '/address-form',
+                    params: {
+                      cep: result.cep || '',
+                      logradouro: result.logradouro || '',
+                      bairro: result.bairro || '',
+                      localidade: result.localidade || '',
+                      uf: result.uf || '',
+                      complemento: result.complemento || '',
+                    },
+                  })
+                }
+              >
+                Salvar endereço
+              </Button>
+            </>
+          ) : null}
 
           {!loading && !result && !error ? (
             <EmptyState onExample={() => handleSelectRecent(EXAMPLE_CEP)} />
